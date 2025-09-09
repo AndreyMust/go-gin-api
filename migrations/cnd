@@ -1,0 +1,16 @@
+Установка и запуск миграций
+
+Установить CLI golang-migrate/migrate
+:
+
+go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+
+
+Применить миграции:
+
+migrate -path ./migrations -database "postgres://admin:secret@localhost:5432/subscriptions?sslmode=disable" up
+
+
+Откатить миграции:
+
+migrate -path ./migrations -database "postgres://admin:secret@localhost:5432/subscriptions?sslmod
